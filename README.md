@@ -1,7 +1,7 @@
 # End-to-End Brazilian E-Commerce Big Data Pipeline on GCP Dataproc
 
 ## 📌 Project Overview
-An end-to-end distributed data engineering pipeline built on **Google Cloud Platform (GCP Dataproc)** using **Apache Spark (PySpark)**, **HDFS**, and **Apache Hive**. This project ingests, cleans, joins, and optimizes the [Olist Brazilian E-Commerce Public Dataset](https://kaggle.com) (~100K+ orders across 9 relational tables) to generate customer segmentation, seller performance metrics, and delivery analytics.
+An end-to-end distributed data engineering pipeline built on **Google Cloud Platform (GCP Dataproc)** using **Apache Spark (PySpark)**, **HDFS**, and **Apache Hive**. This project ingests, cleans, joins, and optimizes the [[Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)] (~100K+ orders across 9 relational tables) to generate customer segmentation, seller performance metrics, and delivery analytics.
 
 ---
 
