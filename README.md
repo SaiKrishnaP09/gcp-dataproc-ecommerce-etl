@@ -15,46 +15,28 @@ An end-to-end distributed data engineering pipeline built on **Google Cloud Plat
 
 ## ⚙️ Key Engineering Highlights
 
-### 1. Data Ingestion & Quality Profiling (`01_data_ingestion_and_profiling.ipynb`)
+### 1. Data Ingestion & Quality Profiling 
 * Automated ingestion of 9 relational datasets into HDFS (`/data/olist/`).
 * Executed schema inference, record count reconciliation (99,441 unique orders), and null/duplicate auditing across primary keys.
 
-### 2. Data Cleaning & MLlib Imputation (`02_data_cleaning_and_imputation.ipynb`)
+### 2. Data Cleaning & MLlib Imputation 
 * Handled missing delivery timestamps using sentinel date imputation (`9999-12-31`) to preserve in-flight/canceled order tracking.
 * Applied **Spark MLlib `Imputer`** (mean strategy) to sanitize missing numerical payment records.
 
-### 3. Distributed ETL & Business Analytics (`03_etl_transformations_and_analytics.ipynb`)
+### 3. Distributed ETL & Business Analytics 
 * **Star-Schema Integration:** Joined 8 core tables into a unified `full_orders_df` analytical dataset.
 * **Window Functions:** Applied `Window.partitionBy('seller_id').orderBy(desc('price'))` with `rank()` to identify top-performing products per merchant.
 * **Feature Engineering:** Engineered Average Order Value (AOV), customer spending tiers (`High_Value`, `Medium_value`, `Low_value`), order delivery flags (`is_delivered`, `is_canceled`), and temporal purchase patterns (`hour_of_day`, `weekday` vs. `weekend`).
 
-### 4. Spark Performance Optimization (`04_spark_performance_tuning.ipynb`)
+### 4. Spark Performance Optimization 
 * Configured **Adaptive Query Execution (AQE)** (`spark.sql.adaptive.enabled=true`) and dynamic partition coalescing.
 * Tuned executor memory (`6g`), cores (`4`), shuffle partitions (`64`), and `autoBroadcastJoinThreshold` (20 MB).
 * Benchmarked **Broadcast Hash Joins** against **Sort-Merge** and **Repartition/Bucket Joins** to minimize network shuffle overhead.
 
-### 5. Multi-Sink Persistence (`05_multi_sink_storage_and_hive.ipynb`)
+### 5. Multi-Sink Persistence 
 * Persisted transformed data in columnar **Snappy Parquet** format to both **HDFS** and **Google Cloud Storage (`gs://`)**.
 * Registered the final dataset as a managed **Apache Hive table** (`full_order_detail`) for downstream SQL querying.
 
----
-
-## 📸 Cloud Execution Proof
-
-### 1. GCP Dataproc Cluster (Multi-Node Hadoop & Spark)
-![Dataproc Cluster](images/01_dataproc_cluster.png)
-
-### 2. Hadoop HDFS NameNode Directory (`/data/olist`)
-![HDFS NameNode](images/02_hdfs_namenode.png)
-
-### 3. Apache Spark 3.5.3 History Server
-![Spark History Server](images/03_spark_history_server.png)
-
-### 4. Distributed Spark Jobs Execution
-![Spark Jobs](images/04_spark_ui_jobs.png)
-
-### 5. Google Cloud Storage (GCS) Snappy Parquet Output
-![GCS Bucket](images/05_gcs_bucket.png)
 
 ---
 
